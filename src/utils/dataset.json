@@ -1,0 +1,2066 @@
+[
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr30",
+    "analysed_at": "2026-03-24T16:20:12.667Z",
+    "base": {
+      "codeSmells": 38,
+      "cognitiveComplexity": 79,
+      "complexity": 454,
+      "developmentCost": 101400,
+      "duplicatedLines": 52,
+      "ncloc": 3380,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 38,
+      "cognitiveComplexity": 79,
+      "complexity": 454,
+      "developmentCost": 101400,
+      "duplicatedLines": 52,
+      "ncloc": 3380,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7M569S",
+      "number": 30,
+      "author": {
+        "login": "app/dependabot",
+        "isBot": true
+      },
+      "title": "Bump org.springframework.boot:spring-boot-starter-parent from 4.0.3 to 4.0.4",
+      "body": "Bumps [org.springframework.boot:spring-boot-starter-parent](https://github.com/spring-projects/spring-boot) from 4.0.3 to 4.0.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/spring-projects/spring-boot/releases\">org.springframework.boot:spring-boot-starter-parent's releases</a>.</em></p>\n<blockquote>\n<h2>v4.0.4</h2>\n<h2>:warning: Attention Required</h2>\n<ul>\n<li>OpenTelemetry's ZipkinSpanExporter has been deprecated and its support will be removed in Spring Boot 4.2. <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49453\">#49453</a></li>\n<li>Jackson 2 has been upgraded to 2.21.1 in response to the Jackson team ending support for Jackson 2.20.x. <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49389\">#49389</a></li>\n<li>Jackson has been upgraded to 3.1.0 in response to the Jackson team ending support for Jackson 3.0.x. <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49383\">#49383</a></li>\n<li>The default value for <code>server.tomcat.max-part-count</code> has been increased from 10 to 50. This aligns it with Tomcat's own default and the default in Spring Boot 3.x. <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49311\">#49311</a></li>\n</ul>\n<h2>:lady_beetle: Bug Fixes</h2>\n<ul>\n<li>EndpointRequest request matcher for health groups is too complex <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49649\">#49649</a></li>\n<li>&quot;/cloudfoundryapplication&quot; web path is not limited to Actuator <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49646\">#49646</a></li>\n<li>Fix EndpointRequest.toLinks() when base-path is '/' <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49617\">#49617</a></li>\n<li>Docker fails when a 'tcp://' address ends with a slash (for example 'tcp://docker:2375/') <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49596\">#49596</a></li>\n<li>RSocket exposes duplicate endpoint for websocket setups <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49593\">#49593</a></li>\n<li>Failure analysis for a missing mail sender is misleading <a href=\"https://redirect.github.com/spring-projects/spring-boot/pull/49582\">#49582</a></li>\n<li>SpringBootContextLoader mentions class that no longer exists in message for classes or locations assertion <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49535\">#49535</a></li>\n<li>Ordering of 'spring.config.import' is inconsistent when defined in environment or system properties <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49482\">#49482</a></li>\n<li>&quot;spring.main.cloud-platform=none&quot; does not disable cloud features <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49479\">#49479</a></li>\n<li>SSL support with Docker Compose does not work as documented <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49385\">#49385</a></li>\n<li>Auto-configuration overrides authorization server configuration applied by Customizer<!-- raw HTML omitted --> beans <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49367\">#49367</a></li>\n<li>Using <code>@AutoConfigureWebTestClient</code> prevents separate configuration of spring.test.webtestclient.timeout from taking effect <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49344\">#49344</a></li>\n<li>NoSuchMethodException when forcing the use of Log4J2LoggingSystem using org.springframework.boot.logging.LoggingSystem system property <a href=\"https://redirect.github.com/spring-projects/spring-boot/pull/49343\">#49343</a></li>\n<li>RouterFunctions descriptions in Actuator do not support nesting <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49302\">#49302</a></li>\n<li>Maven plugin does not set '-parameters' option when processing AOT code <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49295\">#49295</a></li>\n<li>HTTP Service Interface Client doesn't work in a native image due to missing property binding <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49274\">#49274</a></li>\n<li>ErrorPageRegistrarBeanPostProcessor is not auto-configured in war deployments and the ErrorPageCustomizer is not applied  <a href=\"https://redirect.github.com/spring-projects/spring-boot/pull/49176\">#49176</a></li>\n<li>Missing starter for spring-boot-restdocs <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48289\">#48289</a></li>\n</ul>\n<h2>:notebook_with_decorative_cover: Documentation</h2>\n<ul>\n<li>Document support for Java 26 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49604\">#49604</a></li>\n<li>List all supported colors when describing color-coded log output <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49562\">#49562</a></li>\n<li>Improve EndpointRequest matcher documentation <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49520\">#49520</a></li>\n<li>Clarify that running is the only supported input state when triggering a Quartz job through the Actuator endpoint <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49514\">#49514</a></li>\n<li>Document security considerations for forwarded headers in cloud deployments <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49507\">#49507</a></li>\n<li>Tutorial in the reference guide has outdated instructions <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49429\">#49429</a></li>\n<li>Document additional repositories required for shibboleth.net <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49392\">#49392</a></li>\n<li>Javadoc of JettyHttpClientBuilder refers to the wrong type <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49387\">#49387</a></li>\n<li>Example spring-devtools.properties file is shown in the wrong format <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49362\">#49362</a></li>\n<li>Clarify inferred relationships between OAuth 2 registrations and providers <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49327\">#49327</a></li>\n<li>Mention using org.springframework.boot.aot Gradle plugin directly for AOT processing with the JVM <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49321\">#49321</a></li>\n<li>Remove superfluous semi-colon from read timeout configuration example for HTTP service interface clients <a href=\"https://redirect.github.com/spring-projects/spring-boot/pull/49306\">#49306</a></li>\n<li>Update CLI's INSTALL.txt to reflect Groovy no longer being bundled <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49298\">#49298</a></li>\n<li>JDK requirement for the CLI still refers to Java 8 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49293\">#49293</a></li>\n<li>Java and Kotlin samples of an environment post processor are inconsistent <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49287\">#49287</a></li>\n</ul>\n<h2>:hammer: Dependency Upgrades</h2>\n<ul>\n<li>Upgrade to Commons Logging 1.3.6 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49545\">#49545</a></li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/8bdd6f836a4f6041b34e788dccda45e4653e82a4\"><code>8bdd6f8</code></a> Release v4.0.4</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/79a38504ecb634ab47b820c3fd055917720c3ac1\"><code>79a3850</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/3ebd1475088cbadf1355cffcbf6e3945af6d8376\"><code>3ebd147</code></a> Next development version (v3.5.13-SNAPSHOT)</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/26edf790848000e34353bc8c026e897063dcef86\"><code>26edf79</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/6620dea347a522d160d725a6a51e4ca3a54e1142\"><code>6620dea</code></a> Polishing</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/7151419752494508e15005d95a521c2bf4cbf656\"><code>7151419</code></a> Upgrade to Testcontainers 2.0.4</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/cc6bb612409b65b6fdf85b8ef58cd343f8d70bb9\"><code>cc6bb61</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/dd54841c4a961efe28f197537ad0afd115027e3a\"><code>dd54841</code></a> Upgrade to Spring Batch 5.2.5</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/273942749ccb4a230fc935d20a8d59cba641e027\"><code>2739427</code></a> Upgrade to Spring Batch 6.0.3</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/a6d8c48e13cb394a9b1c375abad3572335c95a9a\"><code>a6d8c48</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li>Additional commits viewable in <a href=\"https://github.com/spring-projects/spring-boot/compare/v4.0.3...v4.0.4\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=org.springframework.boot:spring-boot-starter-parent&package-manager=maven&previous-version=4.0.3&new-version=4.0.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>",
+      "state": "MERGED",
+      "createdAt": "2026-03-24T07:08:07Z",
+      "closedAt": "2026-03-24T14:26:44Z"
+    },
+    "stats": {
+      "baseSize": "86",
+      "headSize": "86",
+      "totalTime": "53"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-24T14:26:34Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr29",
+    "analysed_at": "2026-03-24T16:21:07.963Z",
+    "base": {
+      "codeSmells": 38,
+      "cognitiveComplexity": 79,
+      "complexity": 448,
+      "developmentCost": 99360,
+      "duplicatedLines": 52,
+      "ncloc": 3312,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 38,
+      "cognitiveComplexity": 79,
+      "complexity": 454,
+      "developmentCost": 101400,
+      "duplicatedLines": 52,
+      "ncloc": 3380,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [90.9% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=29)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-22T09:59:31Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7MXUYO",
+      "number": 29,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Statistiques et log de l'application via prometheus et grafana ",
+      "body": "Implémentation côté backend, faut encore que je modifie docker compose sur le serveur",
+      "state": "MERGED",
+      "createdAt": "2026-03-21T14:29:06Z",
+      "closedAt": "2026-03-22T12:25:22Z"
+    },
+    "stats": {
+      "baseSize": "81",
+      "headSize": "86",
+      "totalTime": "55"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-22T12:25:17Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr28",
+    "analysed_at": "2026-03-24T16:22:16.767Z",
+    "base": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 79,
+      "complexity": 456,
+      "developmentCost": 99960,
+      "duplicatedLines": 52,
+      "ncloc": 3332,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 38,
+      "cognitiveComplexity": 79,
+      "complexity": 448,
+      "developmentCost": 99360,
+      "duplicatedLines": 52,
+      "ncloc": 3312,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Failed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-failed-20px.png 'Quality Gate Failed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=28) **Quality Gate failed**  \nFailed conditions  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/failed-16px.png '') [48.9% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=28&metric=new_coverage&view=list) (required ≥ 80%)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=28)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-16T09:01:56Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7K2mHa",
+      "number": 28,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Mb2 standardisation",
+      "body": "J'ai remplacé toutes nos utilisations de List par des Set car les collections sont plus appropriées.\r\n\r\nToutes les utilisations de labels passent désormais uniquement par l'enum et non plus par des String classiques",
+      "state": "MERGED",
+      "createdAt": "2026-03-16T09:00:30Z",
+      "closedAt": "2026-03-18T07:19:07Z"
+    },
+    "stats": {
+      "baseSize": "82",
+      "headSize": "81",
+      "totalTime": "68"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-16T09:39:59Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr27",
+    "analysed_at": "2026-03-24T16:23:24.324Z",
+    "base": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 76,
+      "complexity": 456,
+      "developmentCost": 99480,
+      "duplicatedLines": 52,
+      "ncloc": 3316,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 79,
+      "complexity": 456,
+      "developmentCost": 99960,
+      "duplicatedLines": 52,
+      "ncloc": 3332,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Failed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-failed-20px.png 'Quality Gate Failed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=27) **Quality Gate failed**  \nFailed conditions  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/failed-16px.png '') [16.7% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=27&metric=new_coverage&view=list) (required ≥ 80%)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=27)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-16T07:45:53Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7KZs4v",
+      "number": 27,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Add coverage badge to README + fix of missions detail route",
+      "body": "Added coverage badge to README for better visibility.",
+      "state": "MERGED",
+      "createdAt": "2026-03-13T15:33:40Z",
+      "closedAt": "2026-03-16T08:48:17Z"
+    },
+    "stats": {
+      "baseSize": "81",
+      "headSize": "82",
+      "totalTime": "67"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-15T18:28:55Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-16T08:48:09Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr26",
+    "analysed_at": "2026-03-24T16:24:26.585Z",
+    "base": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 79,
+      "complexity": 448,
+      "developmentCost": 97140,
+      "duplicatedLines": 52,
+      "ncloc": 3238,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 76,
+      "complexity": 456,
+      "developmentCost": 99480,
+      "duplicatedLines": 52,
+      "ncloc": 3316,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=26)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-11T15:12:52Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7JvYzO",
+      "number": 26,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Notify all missions completed + Swagger + profiles",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-03-11T15:11:24Z",
+      "closedAt": "2026-03-11T17:42:24Z"
+    },
+    "stats": {
+      "baseSize": "80",
+      "headSize": "81",
+      "totalTime": "62"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-11T17:42:18Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr25",
+    "analysed_at": "2026-03-24T16:25:49.552Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 69,
+      "complexity": 366,
+      "developmentCost": 79020,
+      "duplicatedLines": 0,
+      "ncloc": 2634,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 69,
+      "complexity": 366,
+      "developmentCost": 79050,
+      "duplicatedLines": 0,
+      "ncloc": 2635,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=25)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-10T10:18:30Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7JVluR",
+      "number": 25,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Add Jackson core dependency version to pom.xml",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-03-10T10:17:16Z",
+      "closedAt": "2026-03-10T10:20:54Z"
+    },
+    "stats": {
+      "baseSize": "70",
+      "headSize": "70",
+      "totalTime": "70"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "Ska02",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "ok",
+        "submittedAt": "2026-03-10T10:19:52Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr24",
+    "analysed_at": "2026-03-24T16:26:57.251Z",
+    "base": {
+      "codeSmells": 28,
+      "cognitiveComplexity": 71,
+      "complexity": 389,
+      "developmentCost": 82380,
+      "duplicatedLines": 0,
+      "ncloc": 2746,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 39,
+      "cognitiveComplexity": 79,
+      "complexity": 448,
+      "developmentCost": 97140,
+      "duplicatedLines": 52,
+      "ncloc": 3238,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=24)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-11T10:26:48Z"
+      },
+      {
+        "body": "LGTM",
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "createdAt": "2026-03-11T10:27:05Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7JCOYU",
+      "number": 24,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "67 mb stockage ressources",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-03-09T10:49:34Z",
+      "closedAt": "2026-03-11T10:28:34Z"
+    },
+    "stats": {
+      "baseSize": "71",
+      "headSize": "80",
+      "totalTime": "67"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-10T07:57:11Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-10T08:36:42Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-10T08:40:33Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-10T08:45:41Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-11T10:17:08Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-11T10:28:27Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr23",
+    "analysed_at": "2026-03-24T16:28:02.447Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 69,
+      "complexity": 366,
+      "developmentCost": 79050,
+      "duplicatedLines": 0,
+      "ncloc": 2635,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 28,
+      "cognitiveComplexity": 71,
+      "complexity": 389,
+      "developmentCost": 82380,
+      "duplicatedLines": 0,
+      "ncloc": 2746,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=23)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-11T07:37:48Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7I_smq",
+      "number": 23,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Allow host to change the state of mission",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-03-09T08:16:12Z",
+      "closedAt": "2026-03-11T07:38:13Z"
+    },
+    "stats": {
+      "baseSize": "70",
+      "headSize": "71",
+      "totalTime": "65"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "CHANGES_REQUESTED",
+        "body": "",
+        "submittedAt": "2026-03-09T11:03:41Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-10T08:34:08Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-11T06:35:47Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-11T07:38:07Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr22",
+    "analysed_at": "2026-03-24T16:29:06.335Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 46,
+      "complexity": 311,
+      "developmentCost": 68610,
+      "duplicatedLines": 0,
+      "ncloc": 2287,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 69,
+      "complexity": 366,
+      "developmentCost": 79020,
+      "duplicatedLines": 0,
+      "ncloc": 2634,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [90.3% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=22)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-07T14:40:29Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7IuEYZ",
+      "number": 22,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "72 hr indiquer fin partie mission",
+      "body": "Big refactor of the service, controller and model to go to the launching part of the game",
+      "state": "MERGED",
+      "createdAt": "2026-03-07T13:24:53Z",
+      "closedAt": "2026-03-07T15:01:43Z"
+    },
+    "stats": {
+      "baseSize": "60",
+      "headSize": "70",
+      "totalTime": "63"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-07T15:01:36Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr21",
+    "analysed_at": "2026-03-24T16:30:05.948Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 44,
+      "complexity": 305,
+      "developmentCost": 66840,
+      "duplicatedLines": 0,
+      "ncloc": 2228,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 46,
+      "complexity": 311,
+      "developmentCost": 68610,
+      "duplicatedLines": 0,
+      "ncloc": 2287,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=21)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-06T13:25:53Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7IgEeo",
+      "number": 21,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Endpoint update to allow the change of multiple mission state",
+      "body": "- update of endpoint to allow multiple missions change at once\r\n- Endpoint and notification returns number of completed missions instead of percentage",
+      "state": "MERGED",
+      "createdAt": "2026-03-06T13:17:56Z",
+      "closedAt": "2026-03-07T13:58:57Z"
+    },
+    "stats": {
+      "baseSize": "59",
+      "headSize": "60",
+      "totalTime": "59"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-07T13:58:42Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr20",
+    "analysed_at": "2026-03-24T16:31:10.459Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 44,
+      "complexity": 305,
+      "developmentCost": 66720,
+      "duplicatedLines": 0,
+      "ncloc": 2224,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 44,
+      "complexity": 305,
+      "developmentCost": 66840,
+      "duplicatedLines": 0,
+      "ncloc": 2228,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=20)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-02T10:08:22Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7HRVBr",
+      "number": 20,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Update CORS configuration to allow specific HTTP methods for API endpoint",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-03-02T08:59:06Z",
+      "closedAt": "2026-03-02T10:08:43Z"
+    },
+    "stats": {
+      "baseSize": "59",
+      "headSize": "59",
+      "totalTime": "64"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:46:13Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr19",
+    "analysed_at": "2026-03-24T16:32:14.966Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62670,
+      "duplicatedLines": 0,
+      "ncloc": 2089,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 44,
+      "complexity": 305,
+      "developmentCost": 66720,
+      "duplicatedLines": 0,
+      "ncloc": 2224,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=19)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-03-02T09:56:05Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7G2SHr",
+      "number": 19,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "46 hr exposer endpoint missions",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-27T15:07:18Z",
+      "closedAt": "2026-03-02T10:06:50Z"
+    },
+    "stats": {
+      "baseSize": "57",
+      "headSize": "59",
+      "totalTime": "64"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "Ska02",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "Pour moi c'est ok, ça fonctionne avec ce qu'il y a dans le front mais je laisse review @mallo2 pour la qualité du code.",
+        "submittedAt": "2026-03-01T09:47:31Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T08:53:44Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:02:11Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:03:34Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:21:06Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:24:20Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:26:22Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-03-02T09:56:25Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-03-02T10:06:41Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr18",
+    "analysed_at": "2026-03-24T16:33:19.352Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62700,
+      "duplicatedLines": 0,
+      "ncloc": 2090,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62670,
+      "duplicatedLines": 0,
+      "ncloc": 2089,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=18)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-24T13:22:33Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7F7sZJ",
+      "number": 18,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Update build workflow to skip runs triggered by Dependabot and remove…",
+      "body": "… unused AssertJ version property from pom.xml",
+      "state": "MERGED",
+      "createdAt": "2026-02-24T13:21:23Z",
+      "closedAt": "2026-02-24T13:24:33Z"
+    },
+    "stats": {
+      "baseSize": "57",
+      "headSize": "57",
+      "totalTime": "64"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "Ska02",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-24T13:24:21Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr17",
+    "analysed_at": "2026-03-24T16:34:22.161Z",
+    "base": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62700,
+      "duplicatedLines": 0,
+      "ncloc": 2090,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62700,
+      "duplicatedLines": 0,
+      "ncloc": 2090,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7F13ba",
+      "number": 17,
+      "author": {
+        "login": "app/dependabot",
+        "isBot": true
+      },
+      "title": "Bump org.springframework.boot:spring-boot-starter-parent from 4.0.2 to 4.0.3",
+      "body": "Bumps [org.springframework.boot:spring-boot-starter-parent](https://github.com/spring-projects/spring-boot) from 4.0.2 to 4.0.3.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/spring-projects/spring-boot/releases\">org.springframework.boot:spring-boot-starter-parent's releases</a>.</em></p>\n<blockquote>\n<h2>v4.0.3</h2>\n<h2>:star: New Features</h2>\n<ul>\n<li>Add TWENTY_SIX to JavaVersion enum <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49193\">#49193</a></li>\n</ul>\n<h2>:lady_beetle: Bug Fixes</h2>\n<ul>\n<li>Jackson properties may not be applied correctly to RestClients <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49223\">#49223</a></li>\n<li>ClassNotFoundException when using Actuator without spring-boot-health <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49196\">#49196</a></li>\n<li>Using the OTel and Zipkin starters together creates invalid configuration <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49183\">#49183</a></li>\n<li>Whitespace can be incorrectly removed when spring-boot-configuration-processor runs on multi-line javadoc <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49060\">#49060</a></li>\n<li>Jackson2HttpMessageConvertersConfiguration uses ConditionOn Jackson3 XMLMapper class <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49015\">#49015</a></li>\n<li>server.jetty.threads.max is ignored when using virtual threads <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48989\">#48989</a></li>\n<li>Slice test includes fail to load when using spring-boot-starter-test-classic <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48981\">#48981</a></li>\n<li>Docker credential helpers with file extensions cannot be executed on Windows <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48979\">#48979</a></li>\n<li>Java version requirement check for native image is confusing if AOT didn't run <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48963\">#48963</a></li>\n<li>TestPropertyValues.Pair.fromMapEntry(Entry&lt;String, String&gt;) does not comply with its nullability contract <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48948\">#48948</a></li>\n</ul>\n<h2>:notebook_with_decorative_cover: Documentation</h2>\n<ul>\n<li>Couchbase and Kafka are incorrectly listed as supporting SSL with Docker Compose <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49212\">#49212</a></li>\n<li>Document that use of non idiomatic format for '<code>@Value</code>' still apply for environment variables <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49109\">#49109</a></li>\n<li>Document naming convention for custom test-scoped starters <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49017\">#49017</a></li>\n<li>Delay removal of Jackson 2 support until 4.3 at the earliest <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49010\">#49010</a></li>\n<li>LICENSE.txt and NOTICE.txt files have the wrong content in the latest releases <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49003\">#49003</a></li>\n<li>ApplicationContextAssert documents a non-existent assertion in getFailure() <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48977\">#48977</a></li>\n<li>Highlight the importance of the preStop hook when configuring Kubernetes probes <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/48946\">#48946</a></li>\n</ul>\n<h2>:hammer: Dependency Upgrades</h2>\n<ul>\n<li>Upgrade to AssertJ 3.27.7 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49095\">#49095</a></li>\n<li>Upgrade to Elasticsearch Client 9.2.5 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49184\">#49184</a></li>\n<li>Upgrade to Groovy 5.0.4 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49097\">#49097</a></li>\n<li>Upgrade to Hibernate 7.2.3.Final <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49098\">#49098</a></li>\n<li>Upgrade to Hibernate 7.2.4.Final <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49167\">#49167</a></li>\n<li>Upgrade to Jaybird 6.0.4 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49099\">#49099</a></li>\n<li>Upgrade to JBoss Logging 3.6.2.Final <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49100\">#49100</a></li>\n<li>Upgrade to Jersey 4.0.2 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49101\">#49101</a></li>\n<li>Upgrade to Jetty 12.1.6 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49102\">#49102</a></li>\n<li>Upgrade to jOOQ 3.19.30 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49103\">#49103</a></li>\n<li>Upgrade to JUnit Jupiter 6.0.3 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49233\">#49233</a></li>\n<li>Upgrade to Logback 1.5.29 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49169\">#49169</a></li>\n<li>Upgrade to Logback 1.5.32 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49245\">#49245</a></li>\n<li>Upgrade to Micrometer 1.16.3 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49111\">#49111</a></li>\n<li>Upgrade to Micrometer Tracing 1.6.3 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49112\">#49112</a></li>\n<li>Upgrade to MongoDB 5.6.3 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49105\">#49105</a></li>\n<li>Upgrade to MySQL 9.6.0 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49106\">#49106</a></li>\n<li>Upgrade to Netty 4.2.10.Final <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49107\">#49107</a></li>\n<li>Upgrade to Postgresql 42.7.10 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49202\">#49202</a></li>\n<li>Upgrade to Reactor Bom 2025.0.3 <a href=\"https://redirect.github.com/spring-projects/spring-boot/issues/49087\">#49087</a></li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/1ab1436051b69288adb802afffd73aef94460ff1\"><code>1ab1436</code></a> Release v4.0.3</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/5cc488dea1493e80380eec286592da5c690f3be3\"><code>5cc488d</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/9138ae29d301468a7b6eda129a37f97124a927bb\"><code>9138ae2</code></a> Next development version (v3.5.12-SNAPSHOT)</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/a7e63a7cbc6d3ea8d62f060ffac48d33fd6558df\"><code>a7e63a7</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/54ab3c5a617cd4538f454c2c2fd68e26dd7a680a\"><code>54ab3c5</code></a> Align &quot;noteworthy&quot; issues in release notes with Spring Framework</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/b3ae5b1f96a16c320be49174b4544471459aea09\"><code>b3ae5b1</code></a> Merge branch '3.5.x' into 4.0.x</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/996664f3821ec7fd8216d404223eaca9582fb96b\"><code>996664f</code></a> Temporarily switch Docker to overlay2</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/1ce8743841f998bddc3bf181de15426c7d429cea\"><code>1ce8743</code></a> Revert &quot;Temporarily disable containerd snapshotter&quot;</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/5ba88c69bba7dfa0941000a0a0fdea0ff9d58ff5\"><code>5ba88c6</code></a> Temporarily disable containerd snapshotter</li>\n<li><a href=\"https://github.com/spring-projects/spring-boot/commit/1f1a88cf7b2db7c9f4b78347d6e55c3be4686184\"><code>1f1a88c</code></a> Revert &quot;Temporarily update system tests to use specific platform&quot;</li>\n<li>Additional commits viewable in <a href=\"https://github.com/spring-projects/spring-boot/compare/v4.0.2...v4.0.3\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=org.springframework.boot:spring-boot-starter-parent&package-manager=maven&previous-version=4.0.2&new-version=4.0.3)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>",
+      "state": "MERGED",
+      "createdAt": "2026-02-24T07:08:52Z",
+      "closedAt": "2026-02-24T13:17:33Z"
+    },
+    "stats": {
+      "baseSize": "57",
+      "headSize": "57",
+      "totalTime": "62"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-24T13:17:24Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr16",
+    "analysed_at": "2026-03-24T16:35:28.068Z",
+    "base": {
+      "codeSmells": 21,
+      "cognitiveComplexity": 48,
+      "complexity": 278,
+      "developmentCost": 55620,
+      "duplicatedLines": 0,
+      "ncloc": 1854,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 29,
+      "cognitiveComplexity": 43,
+      "complexity": 285,
+      "developmentCost": 62700,
+      "duplicatedLines": 0,
+      "ncloc": 2090,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "Tu saurais juste régler les issues sonar (juste des imports à remove) pls",
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "createdAt": "2026-02-23T12:52:46Z"
+      },
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=16)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-23T13:04:40Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7Fm1nV",
+      "number": 16,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "50 mb error dictionnary",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-23T10:17:17Z",
+      "closedAt": "2026-02-23T13:05:55Z"
+    },
+    "stats": {
+      "baseSize": "55",
+      "headSize": "57",
+      "totalTime": "65"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "DISMISSED",
+        "body": "",
+        "submittedAt": "2026-02-23T11:58:59Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-23T13:05:43Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr15",
+    "analysed_at": "2026-03-24T16:36:30.035Z",
+    "base": {
+      "codeSmells": 21,
+      "cognitiveComplexity": 44,
+      "complexity": 265,
+      "developmentCost": 53160,
+      "duplicatedLines": 0,
+      "ncloc": 1772,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 21,
+      "cognitiveComplexity": 48,
+      "complexity": 278,
+      "developmentCost": 55620,
+      "duplicatedLines": 0,
+      "ncloc": 1854,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=15)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-22T09:52:01Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7Fb66b",
+      "number": 15,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "#46 exposer un endpoint pour les infos d'un lobby",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-22T09:10:19Z",
+      "closedAt": "2026-02-23T11:55:55Z"
+    },
+    "stats": {
+      "baseSize": "54",
+      "headSize": "55",
+      "totalTime": "61"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "DISMISSED",
+        "body": "",
+        "submittedAt": "2026-02-22T09:47:02Z"
+      },
+      {
+        "author": {
+          "login": "ErinFouarge28",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-23T11:08:03Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr14",
+    "analysed_at": "2026-03-24T16:37:37.566Z",
+    "base": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 51,
+      "complexity": 286,
+      "developmentCost": 56910,
+      "duplicatedLines": 0,
+      "ncloc": 1897,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 51,
+      "complexity": 286,
+      "developmentCost": 56910,
+      "duplicatedLines": 0,
+      "ncloc": 1897,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=14)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-21T12:40:57Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7FUtfT",
+      "number": 14,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Fixing scheduling",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-21T08:34:44Z",
+      "closedAt": "2026-02-21T12:41:13Z"
+    },
+    "stats": {
+      "baseSize": "56",
+      "headSize": "56",
+      "totalTime": "67"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-21T12:39:31Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr13",
+    "analysed_at": "2026-03-24T16:38:40.710Z",
+    "base": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 49,
+      "complexity": 280,
+      "developmentCost": 55170,
+      "duplicatedLines": 0,
+      "ncloc": 1839,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 51,
+      "complexity": 286,
+      "developmentCost": 56910,
+      "duplicatedLines": 0,
+      "ncloc": 1897,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=13)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-20T15:29:09Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7FMfUu",
+      "number": 13,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "#48 create default lobby for testing",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-20T15:27:54Z",
+      "closedAt": "2026-02-21T12:38:39Z"
+    },
+    "stats": {
+      "baseSize": "54",
+      "headSize": "56",
+      "totalTime": "63"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-21T12:38:32Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr12",
+    "analysed_at": "2026-03-24T16:39:41.910Z",
+    "base": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 51,
+      "complexity": 286,
+      "developmentCost": 56910,
+      "duplicatedLines": 0,
+      "ncloc": 1897,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 21,
+      "cognitiveComplexity": 44,
+      "complexity": 265,
+      "developmentCost": 53160,
+      "duplicatedLines": 0,
+      "ncloc": 1772,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "Tiens, je suis pas sûr d'avoir vu, mais est-ce que tu gères la réalisation de mission par rapport à l'ordre ? (eg: ne pas valider la mission 5, si la 4 n'est pas valide)",
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "createdAt": "2026-02-21T07:45:31Z"
+      },
+      {
+        "body": "> Tiens, je suis pas sûr d'avoir vu, mais est-ce que tu gères la réalisation de mission par rapport à l'ordre ? (eg: ne pas valider la mission 5, si la 4 n'est pas valide)\r\n\r\nJe n'ai pas fait ce genre de vérification.\r\nLa question qui se pose est surtout la gestion des cas inverses : par exemple, si une équipe valide les missions jusqu’à la 6, puis qu’on annule la mission 3, comment doit-on gérer l’état des missions suivantes ?",
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "createdAt": "2026-02-21T13:01:57Z"
+      },
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [92.2% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=12)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-22T09:39:04Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7FLzC2",
+      "number": 12,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Refactor team mission handling. ",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-20T14:46:18Z",
+      "closedAt": "2026-02-22T09:47:47Z"
+    },
+    "stats": {
+      "baseSize": "56",
+      "headSize": "54",
+      "totalTime": "61"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "CHANGES_REQUESTED",
+        "body": "",
+        "submittedAt": "2026-02-20T15:52:38Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "DISMISSED",
+        "body": "",
+        "submittedAt": "2026-02-22T09:00:21Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-22T09:45:03Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr11",
+    "analysed_at": "2026-03-24T16:40:44.265Z",
+    "base": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 46,
+      "complexity": 238,
+      "developmentCost": 51180,
+      "duplicatedLines": 82,
+      "ncloc": 1706,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 25,
+      "cognitiveComplexity": 49,
+      "complexity": 280,
+      "developmentCost": 55170,
+      "duplicatedLines": 0,
+      "ncloc": 1839,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=11)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-20T14:02:45Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7FLGr_",
+      "number": 11,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "#43 handling of phantom partie",
+      "body": "Les tests du lobby service ont été refactor",
+      "state": "MERGED",
+      "createdAt": "2026-02-20T14:01:31Z",
+      "closedAt": "2026-02-20T14:52:02Z"
+    },
+    "stats": {
+      "baseSize": "53",
+      "headSize": "54",
+      "totalTime": "62"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "Pourquoi pas déclarer le LocalDate dans le constructeur directement et ne pas lui passer en paramètre",
+        "submittedAt": "2026-02-20T14:51:48Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr10",
+    "analysed_at": "2026-03-24T16:41:45.839Z",
+    "base": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 35,
+      "complexity": 208,
+      "developmentCost": 44760,
+      "duplicatedLines": 82,
+      "ncloc": 1492,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 46,
+      "complexity": 238,
+      "developmentCost": 51180,
+      "duplicatedLines": 82,
+      "ncloc": 1706,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.6% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=10)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-17T15:13:51Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7EYobV",
+      "number": 10,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "33 mb validate mission",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-17T15:12:38Z",
+      "closedAt": "2026-02-17T15:18:57Z"
+    },
+    "stats": {
+      "baseSize": "48",
+      "headSize": "53",
+      "totalTime": "61"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-17T15:18:50Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr9",
+    "analysed_at": "2026-03-24T16:42:50.161Z",
+    "base": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 35,
+      "complexity": 207,
+      "developmentCost": 45030,
+      "duplicatedLines": 82,
+      "ncloc": 1501,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 35,
+      "complexity": 208,
+      "developmentCost": 44760,
+      "duplicatedLines": 82,
+      "ncloc": 1492,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=9)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-16T12:46:31Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7EFy95",
+      "number": 9,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Add all the team labels when joining the lobby",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-16T12:45:16Z",
+      "closedAt": "2026-02-16T13:39:19Z"
+    },
+    "stats": {
+      "baseSize": "48",
+      "headSize": "48",
+      "totalTime": "64"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "ErinFouarge28",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-16T12:47:37Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr8",
+    "analysed_at": "2026-03-24T16:43:51.656Z",
+    "base": {
+      "codeSmells": 15,
+      "cognitiveComplexity": 27,
+      "complexity": 151,
+      "developmentCost": 32310,
+      "duplicatedLines": 0,
+      "ncloc": 1077,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 27,
+      "cognitiveComplexity": 35,
+      "complexity": 207,
+      "developmentCost": 45000,
+      "duplicatedLines": 82,
+      "ncloc": 1500,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.3% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=8)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-14T14:17:42Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7DltmY",
+      "number": 8,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "27 hr rejoindre partie",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-13T15:45:32Z",
+      "closedAt": "2026-02-14T14:35:14Z"
+    },
+    "stats": {
+      "baseSize": "41",
+      "headSize": "48",
+      "totalTime": "61"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "ErinFouarge28",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-14T14:34:48Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr7",
+    "analysed_at": "2026-03-24T16:44:52.522Z",
+    "base": {
+      "codeSmells": 15,
+      "cognitiveComplexity": 27,
+      "complexity": 151,
+      "developmentCost": 32310,
+      "duplicatedLines": 0,
+      "ncloc": 1077,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 15,
+      "cognitiveComplexity": 27,
+      "complexity": 151,
+      "developmentCost": 32310,
+      "duplicatedLines": 0,
+      "ncloc": 1077,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=7)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-13T08:08:52Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7DfbvA",
+      "number": 7,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "Correction permission workflow",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-13T08:07:42Z",
+      "closedAt": "2026-02-13T11:13:41Z"
+    },
+    "stats": {
+      "baseSize": "41",
+      "headSize": "41",
+      "totalTime": "60"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-13T11:13:34Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr6",
+    "analysed_at": "2026-03-24T16:45:50.314Z",
+    "base": {
+      "codeSmells": 7,
+      "cognitiveComplexity": 18,
+      "complexity": 83,
+      "developmentCost": 19170,
+      "duplicatedLines": 0,
+      "ncloc": 639,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 15,
+      "cognitiveComplexity": 27,
+      "complexity": 151,
+      "developmentCost": 32310,
+      "duplicatedLines": 0,
+      "ncloc": 1077,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.9% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=6)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-12T19:50:55Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7DU9yX",
+      "number": 6,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "30 mb lancer la partie",
+      "body": "Lancement de la partie ✅\r\n\r\nLa classe Game et son service associé peut évoluer au fur à mesure du dev du back.",
+      "state": "MERGED",
+      "createdAt": "2026-02-12T16:32:52Z",
+      "closedAt": "2026-02-12T19:53:03Z"
+    },
+    "stats": {
+      "baseSize": "32",
+      "headSize": "41",
+      "totalTime": "57"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "copilot-pull-request-reviewer",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "## Pull request overview\n\nThis PR implements the game launch functionality (\"lancer la partie\") by introducing a new Game model and GameService to manage active games. The changes allow lobbies to transition into actual games with resource management and scoring capabilities.\n\n**Changes:**\n- Added Game model with team management, resource tracking, and scoring functionality\n- Introduced GameService to register and manage game instances\n- Modified Lobby to expose teams map and validate lobby state before game start\n- Updated LobbyService to create Game instances when starting a lobby\n\n### Reviewed changes\n\nCopilot reviewed 18 out of 18 changed files in this pull request and generated 14 comments.\n\n<details>\n<summary>Show a summary per file</summary>\n\n| File | Description |\r\n| ---- | ----------- |\r\n| src/main/java/be/eurospacecenter/revise/model/Game.java | New Game model managing teams, resources, and calculating overall score |\r\n| src/main/java/be/eurospacecenter/revise/model/Team.java | Enhanced Team with resource management, bonus mission tracking, and scoring logic |\r\n| src/main/java/be/eurospacecenter/revise/model/Resource.java | New Resource model for tracking and removing resource amounts |\r\n| src/main/java/be/eurospacecenter/revise/model/ResourceType.java | New enum defining resource types (ENERGY, HUMAN, CLOCK) with max values |\r\n| src/main/java/be/eurospacecenter/revise/service/GameService.java | New service for registering games and retrieving game scores |\r\n| src/main/java/be/eurospacecenter/revise/service/LobbyService.java | Updated to inject GameService and create Game instances on game start |\r\n| src/main/java/be/eurospacecenter/revise/model/Lobby.java | Changed getTeams() to expose mutable teams map, renamed startGame to validateLobby |\r\n| src/main/java/be/eurospacecenter/revise/controller/LobbyController.java | Fixed exception handling to use InvalidStartLobbyException consistently |\r\n| src/main/java/be/eurospacecenter/revise/controller/GameController.java | New REST controller for game score retrieval endpoint |\r\n| src/main/java/be/eurospacecenter/revise/dto/ScoreResponse.java | New DTO for returning game scores |\r\n| src/main/java/be/eurospacecenter/revise/exceptions/InvalidGameOperationException.java | New exception for invalid game operations |\r\n| src/test/java/be/eurospacecenter/revise/model/TeamTest.java | Comprehensive tests for Team resource management and scoring |\r\n| src/test/java/be/eurospacecenter/revise/model/GameTest.java | Tests for Game creation and resource operations |\r\n| src/test/java/be/eurospacecenter/revise/service/GameServiceTest.java | Tests for GameService registration and score retrieval |\r\n| src/test/java/be/eurospacecenter/revise/service/LobbyServiceTest.java | Updated tests to reflect new constructor and API changes |\r\n| src/test/java/be/eurospacecenter/revise/controller/LobbyControllerTest.java | Updated to verify game registration on lobby start |\r\n| src/test/java/be/eurospacecenter/revise/controller/GameControllerTest.java | Integration tests for game score endpoint |\r\n| pom.xml | Added assertj.version property |\n</details>\n\n\n\n\n\n\n---\n\n💡 <a href=\"/ReViSE-EuroSpaceCenter/ReViSE-backend/new/main/.github/instructions?filename=*.instructions.md\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Add Copilot custom instructions</a> for smarter, more guided reviews. <a href=\"https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Learn how to get started</a>.",
+        "submittedAt": "2026-02-12T16:38:35Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-12T19:52:43Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr5",
+    "analysed_at": "2026-03-24T16:46:50.048Z",
+    "base": {
+      "codeSmells": 5,
+      "cognitiveComplexity": 6,
+      "complexity": 60,
+      "developmentCost": 15750,
+      "duplicatedLines": 0,
+      "ncloc": 525,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 7,
+      "cognitiveComplexity": 18,
+      "complexity": 83,
+      "developmentCost": 19170,
+      "duplicatedLines": 0,
+      "ncloc": 639,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [94.9% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=5)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-11T09:12:21Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7C8p6L",
+      "number": 5,
+      "author": {
+        "login": "mallo2",
+        "isBot": false
+      },
+      "title": "#30 mb lancer la partie",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-11T09:04:29Z",
+      "closedAt": "2026-02-11T09:14:29Z"
+    },
+    "stats": {
+      "baseSize": "31",
+      "headSize": "32",
+      "totalTime": "59"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-11T09:13:17Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr4",
+    "analysed_at": "2026-03-24T16:47:49.515Z",
+    "base": {
+      "codeSmells": 1,
+      "cognitiveComplexity": 4,
+      "complexity": 38,
+      "developmentCost": 11970,
+      "duplicatedLines": 0,
+      "ncloc": 399,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 1,
+      "cognitiveComplexity": 4,
+      "complexity": 38,
+      "developmentCost": 11970,
+      "duplicatedLines": 0,
+      "ncloc": 399,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=4)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-10T11:05:29Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7Ctbrw",
+      "number": 4,
+      "author": {
+        "login": "Ska02",
+        "isBot": false
+      },
+      "title": "Test pr",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-10T11:04:20Z",
+      "closedAt": "2026-02-10T11:10:32Z"
+    },
+    "stats": {
+      "baseSize": "28",
+      "headSize": "28",
+      "totalTime": "59"
+    },
+    "reviews": [],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr3",
+    "analysed_at": "2026-03-24T16:48:44.861Z",
+    "base": {
+      "codeSmells": 1,
+      "cognitiveComplexity": 4,
+      "complexity": 38,
+      "developmentCost": 11970,
+      "duplicatedLines": 0,
+      "ncloc": 399,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 1,
+      "cognitiveComplexity": 4,
+      "complexity": 38,
+      "developmentCost": 11970,
+      "duplicatedLines": 0,
+      "ncloc": 399,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=3)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-10T11:03:48Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7CtV8o",
+      "number": 3,
+      "author": {
+        "login": "Ska02",
+        "isBot": false
+      },
+      "title": "Test pr",
+      "body": "",
+      "state": "CLOSED",
+      "createdAt": "2026-02-10T10:58:21Z",
+      "closedAt": "2026-02-10T11:02:56Z"
+    },
+    "stats": {
+      "baseSize": "28",
+      "headSize": "28",
+      "totalTime": "55"
+    },
+    "reviews": [],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  },
+  {
+    "id": "ReViSE-EuroSpaceCenter_ReViSE-backend_pr2",
+    "analysed_at": "2026-03-24T16:49:44.251Z",
+    "base": {
+      "codeSmells": 1,
+      "cognitiveComplexity": 4,
+      "complexity": 38,
+      "developmentCost": 11970,
+      "duplicatedLines": 0,
+      "ncloc": 399,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "head": {
+      "codeSmells": 5,
+      "cognitiveComplexity": 6,
+      "complexity": 60,
+      "developmentCost": 15750,
+      "duplicatedLines": 0,
+      "ncloc": 525,
+      "softwareQualityMaintainabilityRating": 1
+    },
+    "comments": [
+      {
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2&metric=new_duplicated_lines_density&view=list)  \n  \n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=ReViSE-EuroSpaceCenter_ReViSE-backend&pullRequest=2)\n\n",
+        "author": {
+          "login": "sonarqubecloud",
+          "isBot": false
+        },
+        "createdAt": "2026-02-10T12:43:51Z"
+      }
+    ],
+    "meta": {
+      "id": "PR_kwDOQb_S2M7ChsXM",
+      "number": 2,
+      "author": {
+        "login": "hraskin",
+        "isBot": false
+      },
+      "title": "Improving structure and clean code",
+      "body": "",
+      "state": "MERGED",
+      "createdAt": "2026-02-09T16:39:51Z",
+      "closedAt": "2026-02-10T13:08:59Z"
+    },
+    "stats": {
+      "baseSize": "28",
+      "headSize": "31",
+      "totalTime": "59"
+    },
+    "reviews": [
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "DISMISSED",
+        "body": "Need to sanitize all String inputs",
+        "submittedAt": "2026-02-10T09:06:55Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-02-10T12:32:56Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "submittedAt": "2026-02-10T12:33:23Z"
+      },
+      {
+        "author": {
+          "login": "Ska02",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "",
+        "submittedAt": "2026-02-10T12:46:17Z"
+      },
+      {
+        "author": {
+          "login": "hraskin",
+          "isBot": false
+        },
+        "state": "COMMENTED",
+        "body": "ok",
+        "submittedAt": "2026-02-10T12:53:20Z"
+      },
+      {
+        "author": {
+          "login": "mallo2",
+          "isBot": false
+        },
+        "state": "APPROVED",
+        "body": "ok",
+        "submittedAt": "2026-02-10T13:06:57Z"
+      }
+    ],
+    "org": "ReViSE-EuroSpaceCenter",
+    "repo": "ReViSE-backend"
+  }
+]

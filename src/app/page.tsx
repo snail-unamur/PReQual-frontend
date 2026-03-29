@@ -4,366 +4,36 @@ import { useMemo, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { AreaChart, AreaChartEventProps } from "@/components/AreaChart"
 import GitGraphComp from "@/components/GitGraphComp"
+import PRHeatmap from "@/components/PRHeatmap"
 import type { AvailableChartColorsKeys } from "@/lib/chartUtils"
+import dataset from "@/utils/dataset.json"
+import {PRItem, PRStatus, RawPullRequest} from "@/lib/infos-pr";
 
-type PRStatus = "merged" | "open" | "pending" | "closed" | "draft"
 
-type RawComment = {
-    body: string
-    created_at: string
-}
+const rawDataset: RawPullRequest[] = dataset
 
-type RawMetrics = {
-    code_smells: number
-    cognitive_complexity: number
-    complexity: number
-    development_cost: number
-    duplicated_lines: number
-    ncloc: number
-    software_quality_maintainability_rating: number
-}
-
-type RawPullRequest = {
-    organisation: string
-    repo: string
-    prId: number
-    metadata: {
-        title: string
-        body: string
-        state: "MERGED" | "OPEN" | "CLOSED"
-        created_at: string
-        closed_at: string | null
+function inferAuthor(pr: RawPullRequest): string {
+    if (
+        [pr.meta.title, pr.meta.body, ...pr.comments.map((c) => c.body)]
+            .join(" ")
+            .toLowerCase()
+            .includes("dependabot")
+    ) {
+        return "Dependabot"
     }
-    comments: RawComment[]
-    head_metrics: RawMetrics
-    base_metrics: RawMetrics
-}
 
-type PRItem = {
-    id: number
-    organisation: string
-    repo: string
-    branch: string
-    branch_name: string
-    hash: string
-    subject: string
-    author: string
-    type: "feat" | "fix" | "docs" | "refactor" | "chore" | "test" | string
-    status: PRStatus
-    date: string
-    activity: number
-    description: string
-    title?: string
-    createdAt: string
-    closedAt: string | null
-    commentsCount: number
-    coverageHint: string
-    complexityDelta: number
-    nclocDelta: number
-}
-
-const rawDataset: RawPullRequest[] = [
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 10,
-        metadata: {
-            title: "33 mb validate mission",
-            body: "",
-            state: "MERGED",
-            created_at: "2026-02-17T15:12:38Z",
-            closed_at: "2026-02-17T15:18:57Z",
-        },
-        comments: [
-            {
-                body: "Quality Gate passed - 98.6% Coverage on New Code",
-                created_at: "2026-02-17T15:13:51Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 27,
-            cognitive_complexity: 46,
-            complexity: 238,
-            development_cost: 51180,
-            duplicated_lines: 82,
-            ncloc: 1706,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 27,
-            cognitive_complexity: 35,
-            complexity: 208,
-            development_cost: 44760,
-            duplicated_lines: 82,
-            ncloc: 1492,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 23,
-        metadata: {
-            title: "Allow host to change the state of mission",
-            body: "",
-            state: "MERGED",
-            created_at: "2026-03-09T08:16:12Z",
-            closed_at: "2026-03-11T07:38:13Z",
-        },
-        comments: [
-            {
-                body: "Quality Gate passed - 100.0% Coverage on New Code",
-                created_at: "2026-03-11T07:37:48Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 28,
-            cognitive_complexity: 71,
-            complexity: 389,
-            development_cost: 82380,
-            duplicated_lines: 0,
-            ncloc: 2746,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 29,
-            cognitive_complexity: 69,
-            complexity: 366,
-            development_cost: 79050,
-            duplicated_lines: 0,
-            ncloc: 2635,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 16,
-        metadata: {
-            title: "50 mb error dictionnary",
-            body: "",
-            state: "MERGED",
-            created_at: "2026-02-23T10:17:17Z",
-            closed_at: "2026-02-23T13:05:55Z",
-        },
-        comments: [
-            {
-                body: "Tu saurais juste régler les issues sonar",
-                created_at: "2026-02-23T12:52:46Z",
-            },
-            {
-                body: "Quality Gate passed - 96.5% Coverage on New Code",
-                created_at: "2026-02-23T13:04:40Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 29,
-            cognitive_complexity: 43,
-            complexity: 285,
-            development_cost: 62700,
-            duplicated_lines: 0,
-            ncloc: 2090,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 21,
-            cognitive_complexity: 48,
-            complexity: 278,
-            development_cost: 55620,
-            duplicated_lines: 0,
-            ncloc: 1854,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 3,
-        metadata: {
-            title: "Test pr",
-            body: "",
-            state: "CLOSED",
-            created_at: "2026-02-10T10:58:21Z",
-            closed_at: "2026-02-10T11:02:56Z",
-        },
-        comments: [
-            {
-                body: "Quality Gate passed - 0.0% Coverage on New Code",
-                created_at: "2026-02-10T11:03:48Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 1,
-            cognitive_complexity: 4,
-            complexity: 38,
-            development_cost: 11970,
-            duplicated_lines: 0,
-            ncloc: 399,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 1,
-            cognitive_complexity: 4,
-            complexity: 38,
-            development_cost: 11970,
-            duplicated_lines: 0,
-            ncloc: 399,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 27,
-        metadata: {
-            title: "Draft endpoint for mission archive",
-            body: "draft api work in progress",
-            state: "OPEN",
-            created_at: "2026-03-12T09:40:00Z",
-            closed_at: null,
-        },
-        comments: [
-            {
-                body: "draft version, not ready yet",
-                created_at: "2026-03-12T10:00:00Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 42,
-            cognitive_complexity: 82,
-            complexity: 470,
-            development_cost: 101000,
-            duplicated_lines: 20,
-            ncloc: 3400,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 39,
-            cognitive_complexity: 76,
-            complexity: 456,
-            development_cost: 99480,
-            duplicated_lines: 52,
-            ncloc: 3316,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 28,
-        metadata: {
-            title: "Mission state review flow",
-            body: "",
-            state: "OPEN",
-            created_at: "2026-03-13T08:10:00Z",
-            closed_at: null,
-        },
-        comments: [
-            {
-                body: "LGTM after review, a few changes requested before merge",
-                created_at: "2026-03-13T11:00:00Z",
-            },
-        ],
-        head_metrics: {
-            code_smells: 43,
-            cognitive_complexity: 88,
-            complexity: 492,
-            development_cost: 107000,
-            duplicated_lines: 18,
-            ncloc: 3520,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 42,
-            cognitive_complexity: 82,
-            complexity: 470,
-            development_cost: 101000,
-            duplicated_lines: 20,
-            ncloc: 3400,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-    {
-        organisation: "ReViSE-EuroSpaceCenter",
-        repo: "ReViSE-backend",
-        prId: 29,
-        metadata: {
-            title: "Live host controls mission panel",
-            body: "",
-            state: "OPEN",
-            created_at: "2026-03-14T10:00:00Z",
-            closed_at: null,
-        },
-        comments: [],
-        head_metrics: {
-            code_smells: 45,
-            cognitive_complexity: 92,
-            complexity: 505,
-            development_cost: 110000,
-            duplicated_lines: 16,
-            ncloc: 3600,
-            software_quality_maintainability_rating: 1,
-        },
-        base_metrics: {
-            code_smells: 43,
-            cognitive_complexity: 88,
-            complexity: 492,
-            development_cost: 107000,
-            duplicated_lines: 18,
-            ncloc: 3520,
-            software_quality_maintainability_rating: 1,
-        },
-    },
-]
-
-const FILTERS: Array<"all" | PRStatus> = [
-    "all",
-    "merged",
-    "open",
-    "pending",
-    "closed",
-    "draft",
-]
-
-const ACTIVITY_COLOR: AvailableChartColorsKeys = "lime"
-const STATUS_COLORS: AvailableChartColorsKeys[] = [
-    "emerald",
-    "amber",
-    "gray",
-    "pink",
-    "lime",
-]
-
-function getStatusTone(status: string) {
-    switch (status) {
-        case "merged":
-            return "text-emerald-300 bg-emerald-500/15 border-emerald-500/30"
-        case "open":
-            return "text-amber-300 bg-amber-500/15 border-amber-500/30"
-        case "pending":
-            return "text-slate-200 bg-gray-500/15 border-gray-500/30"
-        case "closed":
-            return "text-pink-300 bg-pink-500/15 border-pink-500/30"
-        case "draft":
-            return "text-lime-300 bg-lime-500/15 border-lime-500/30"
-        default:
-            return "text-slate-300 bg-slate-500/15 border-slate-500/30"
-    }
+    return pr.meta.author.login
 }
 
 function inferStatus(pr: RawPullRequest): PRStatus {
-    if (pr.metadata.state === "MERGED") return "merged"
-    if (pr.metadata.state === "CLOSED") return "closed"
+    if (pr.meta.state === "MERGED") return "merged"
+    if (pr.meta.state === "CLOSED") return "closed"
 
-    const title = pr.metadata.title.toLowerCase()
-    const body = pr.metadata.body.toLowerCase()
+    const title = pr.meta.title.toLowerCase()
+    const body = pr.meta.body.toLowerCase()
     const commentsText = pr.comments.map((comment) => comment.body.toLowerCase()).join(" ")
 
-    if (
-        title.includes("draft") ||
-        body.includes("draft") ||
-        commentsText.includes("draft")
-    ) {
+    if (title.includes("draft") || body.includes("draft") || commentsText.includes("draft")) {
         return "draft"
     }
 
@@ -399,13 +69,13 @@ function extractType(title: string): PRItem["type"] {
 
 function buildBranchName(pr: RawPullRequest): string {
     const repoPart = pr.repo.replace(/^ReViSE-/, "").toLowerCase()
-    const slug = pr.metadata.title
+    const slug = pr.meta.title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")
         .slice(0, 22)
 
-    return `${repoPart}/${slug || `pr-${pr.prId}`}`
+    return `${repoPart}/${slug || `pr-${pr.id}`}`
 }
 
 function buildCoverageHint(pr: RawPullRequest): string {
@@ -416,59 +86,81 @@ function buildCoverageHint(pr: RawPullRequest): string {
 
 function computeActivity(pr: RawPullRequest): number {
     const commentsWeight = pr.comments.length * 2
-    const complexityDelta = Math.abs(pr.head_metrics.complexity - pr.base_metrics.complexity)
-    const nclocDelta = Math.abs(pr.head_metrics.ncloc - pr.base_metrics.ncloc)
-    const smellsDelta = Math.abs(pr.head_metrics.code_smells - pr.base_metrics.code_smells)
+    const complexityDelta = Math.abs(pr.head.complexity - pr.base.complexity)
+    const nclocDelta = Math.abs(pr.head.ncloc - pr.base.ncloc)
+    const smellsDelta = Math.abs(pr.head.codeSmells - pr.base.codeSmells)
 
     return commentsWeight + complexityDelta + smellsDelta + Math.round(nclocDelta / 20)
 }
 
-function inferAuthor(pr: RawPullRequest): string {
-    const allText = [
-        pr.metadata.title,
-        pr.metadata.body,
-        ...pr.comments.map((comment) => comment.body),
-    ]
-        .join(" ")
-        .toLowerCase()
-
-    if (allText.includes("dependabot")) return "Dependabot"
-    return "Team"
+function toDisplayDate(pr: RawPullRequest): string {
+    return (pr.meta.closedAt ?? pr.meta.createdAt).slice(0, 10)
 }
 
-function toDisplayDate(pr: RawPullRequest): string {
-    return (pr.metadata.closed_at ?? pr.metadata.created_at).slice(0, 10)
+function getAuthorBadge(author: string, isBot: boolean) {
+    return `${isBot ? "🤖" : "👦"} ${author}`
 }
 
 const prDataset: PRItem[] = rawDataset
     .map((pr) => ({
-        id: pr.prId,
-        organisation: pr.organisation,
+        id: pr.meta.number,
+        sourceId: pr.id,
+        organisation: pr.org,
         repo: pr.repo,
         branch: buildBranchName(pr),
         branch_name: buildBranchName(pr),
-        hash: `pr-${pr.prId}`,
-        subject: pr.metadata.title,
-        title: pr.metadata.title,
+        hash: pr.meta.id,
+        subject: pr.meta.title,
+        title: pr.meta.title,
         author: inferAuthor(pr),
-        type: extractType(pr.metadata.title),
+        isBot: pr.meta.author.isBot,
+        type: extractType(pr.meta.title),
         status: inferStatus(pr),
         date: toDisplayDate(pr),
         activity: computeActivity(pr),
-        description: pr.metadata.body || pr.metadata.title,
-        createdAt: pr.metadata.created_at,
-        closedAt: pr.metadata.closed_at,
+        description: pr.meta.body || pr.meta.title,
+        createdAt: pr.meta.createdAt,
+        closedAt: pr.meta.closedAt,
         commentsCount: pr.comments.length,
         coverageHint: buildCoverageHint(pr),
-        complexityDelta: pr.head_metrics.complexity - pr.base_metrics.complexity,
-        nclocDelta: pr.head_metrics.ncloc - pr.base_metrics.ncloc,
+        complexityDelta: pr.head.complexity - pr.base.complexity,
+        nclocDelta: pr.head.ncloc - pr.base.ncloc,
     }))
     .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+
+function truncateText(text: string, maxLength = 120) {
+    if (!text) return ""
+    if (text.length <= maxLength) return text
+    return text.slice(0, maxLength) + "..."
+}
+
+const FILTERS: Array<"all" | PRStatus> = ["all", "merged", "open", "pending", "closed", "draft"]
+
+const ACTIVITY_COLOR: AvailableChartColorsKeys = "lime"
+const STATUS_COLORS: AvailableChartColorsKeys[] = ["emerald", "amber", "gray", "pink", "lime"]
+
+function getStatusTone(status: string) {
+    switch (status) {
+        case "merged":
+            return "text-emerald-300 bg-emerald-500/15 border-emerald-500/30"
+        case "open":
+            return "text-amber-300 bg-amber-500/15 border-amber-500/30"
+        case "pending":
+            return "text-slate-200 bg-gray-500/15 border-gray-500/30"
+        case "closed":
+            return "text-pink-300 bg-pink-500/15 border-pink-500/30"
+        case "draft":
+            return "text-violet-300 bg-violet-500/15 border-violet-500/30"
+        default:
+            return "text-slate-300 bg-slate-500/15 border-slate-500/30"
+    }
+}
 
 export default function Home() {
     const [selectedPR, setSelectedPR] = useState<number | null>(null)
     const [selectedPoint, setSelectedPoint] = useState<AreaChartEventProps>(null)
     const [activeFilter, setActiveFilter] = useState<"all" | PRStatus>("all")
+    const [activeChunkIndex, setActiveChunkIndex] = useState(0)
 
     const filteredDataset = useMemo(() => {
         if (activeFilter === "all") return prDataset
@@ -545,13 +237,23 @@ export default function Home() {
             }>,
         )
     }, [filteredDataset])
+    const [expanded, setExpanded] = useState(false)
+    const prChunks = useMemo(() => {
+        const chunks: PRItem[][] = []
+        for (let i = 0; i < filteredDataset.length; i += 10) {
+            chunks.push(filteredDataset.slice(i, i + 10))
+        }
+        return chunks
+    }, [filteredDataset])
+
+    const activeChunk = prChunks[activeChunkIndex] ?? prChunks[0] ?? []
 
     return (
-        <main className="min-h-screen bg-[#06111f] text-white">
+        <main className="relative min-h-screen overflow-x-hidden bg-[#06111f] text-white">
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute left-[-10%] top-[-10%] h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
-                <div className="absolute right-[-5%] top-[15%] h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-                <div className="absolute bottom-[-10%] left-[20%] h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
+                <div className="absolute left-0 top-0 h-72 w-72 -translate-x-1/3 -translate-y-1/3 rounded-full bg-cyan-500/10 blur-3xl" />
+                <div className="absolute right-0 top-[15%] h-80 w-80 translate-x-1/4 rounded-full bg-blue-500/10 blur-3xl" />
+                <div className="absolute bottom-0 left-[20%] h-96 w-96 translate-y-1/3 rounded-full bg-violet-500/10 blur-3xl" />
             </div>
 
             <div className="relative mx-auto w-full max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 md:px-8 lg:px-10">
@@ -561,8 +263,8 @@ export default function Home() {
                     transition={{ duration: 0.45 }}
                     className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl md:p-8"
                 >
-                    <div className="grid gap-8 lg:grid-cols-[1.4fr_0.9fr]">
-                        <div className="space-y-4">
+                    <div className="grid gap-8 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.8fr)]">
+                        <div className="min-w-0 space-y-4">
                             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
                                 Dataset Explorer
                             </div>
@@ -572,8 +274,8 @@ export default function Home() {
                                     Pull Request Lifecycle Dashboard
                                 </h1>
                                 <p className="max-w-2xl text-sm leading-6 text-slate-300 md:text-base">
-                                    Une lecture plus visuelle du dataset :
-                                    cycle de vie des PRs, activité quotidienne et timeline Git interactive.
+                                    Une lecture plus visuelle du dataset : cycle de vie des PRs,
+                                    activité quotidienne, heatmap globale et timeline Git par blocs.
                                 </p>
                             </div>
 
@@ -588,6 +290,7 @@ export default function Home() {
                                                 setActiveFilter(filter)
                                                 setSelectedPR(null)
                                                 setSelectedPoint(null)
+                                                setActiveChunkIndex(0)
                                             }}
                                             className={`rounded-full border px-3 py-1.5 text-sm transition ${
                                                 isActive
@@ -601,38 +304,43 @@ export default function Home() {
                                 })}
                             </div>
 
-                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
                                 <StatCard label="Total PRs" value={summary.total} helper="Volume total" />
                                 <StatCard label="Merged" value={summary.merged} helper="PRs intégrées" tone="emerald" />
                                 <StatCard label="Open" value={summary.open} helper="Encore actives" tone="amber" />
-                                <StatCard label="Pending" value={summary.pending} helper="En review" tone="slate" />
+                                <StatCard label="Pending" value={summary.pending} helper="En review" tone="cyan" />
+                                <StatCard label="Close" value={summary.closed} helper="PRs cloturées" tone="slate" />
+                                <StatCard label="Draft" value={summary.draft} helper="Encore actives" tone="violet" />
                                 <StatCard label="Activity" value={summary.totalActivity} helper="Somme des activités" tone="lime" />
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5 shadow-2xl">
+                        <div className="min-w-0 rounded-2xl border border-white/10 bg-slate-950/60 p-5 shadow-2xl">
                             <p className="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">
                                 Peak Activity
                             </p>
                             <div className="space-y-3">
                                 <div className="flex items-start justify-between gap-4">
-                                    <div>
-                                        <h3 className="text-lg font-semibold text-white">
+                                    <div className="min-w-0">
+                                        <h3 className="truncate text-lg font-semibold text-white">
                                             #{summary.peak.id} · {summary.peak.subject}
                                         </h3>
-                                        <p className="mt-1 text-sm text-slate-300">
+                                        <p className="mt-1 line-clamp-3 text-sm text-slate-300">
                                             {summary.peak.description}
                                         </p>
                                     </div>
                                     <span
-                                        className={`rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(summary.peak.status)}`}
+                                        className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(summary.peak.status)}`}
                                     >
                                         {summary.peak.status}
                                     </span>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-3 text-sm">
-                                    <InfoMini label="Auteur" value={summary.peak.author} />
+                                    <InfoMini
+                                        label="Auteur"
+                                        value={getAuthorBadge(summary.peak.author, summary.peak.isBot)}
+                                    />
                                     <InfoMini label="Date" value={summary.peak.date} />
                                     <InfoMini label="Branche" value={summary.peak.branch_name} />
                                     <InfoMini label="Activity" value={String(summary.peak.activity)} />
@@ -642,20 +350,153 @@ export default function Home() {
                     </div>
                 </motion.section>
 
-                <section className="mb-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+                <section className="mb-8">
+                    <PRHeatmap
+                        prs={filteredDataset.map((pr) => ({
+                            id: pr.id,
+                            date: pr.date,
+                            status: pr.status,
+                            activity: pr.activity,
+                        }))}
+                    />
+                </section>
+
+                <section className="mb-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(420px,460px)]">
                     <motion.div
                         initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.08, duration: 0.45 }}
-                        className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
+                        transition={{ delay: 0.12, duration: 0.45 }}
+                        className="min-w-0 max-w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
                     >
-                        <div className="mb-5 flex items-center justify-between gap-4">
-                            <div>
-                                <h2 className="text-xl font-semibold text-white">PR Activity Over Time</h2>
+                        <div className="mb-4 flex flex-col gap-4">
+                            <div className="min-w-0">
+                                <h2 className="text-2xl font-semibold text-white">Git Timeline par tranche</h2>
                                 <p className="text-sm text-slate-400">
-                                    Clique sur un point pour isoler un moment clé du dataset.
+                                    Le graphe Git est limité à 10 PR par bloc pour rester lisible.
                                 </p>
                             </div>
+
+                            <div className="flex flex-wrap gap-2">
+                                {prChunks.map((chunk, index) => {
+                                    const first = chunk[0]
+                                    const last = chunk[chunk.length - 1]
+
+                                    return (
+                                        <button
+                                            key={index}
+                                            type="button"
+                                            onClick={() => setActiveChunkIndex(index)}
+                                            className={`rounded-lg border px-3 py-1.5 text-xs transition ${
+                                                activeChunkIndex === index
+                                                    ? "border-cyan-500/30 bg-cyan-500/15 text-cyan-300"
+                                                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                                            }`}
+                                        >
+                                            {first?.id} → {last?.id}
+                                        </button>
+                                    )
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="min-w-0 max-w-full overflow-hidden">
+                            <GitGraphComp prs={activeChunk} onSelectPR={setSelectedPR} />
+                        </div>
+                    </motion.div>
+
+                    <motion.aside
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.18, duration: 0.45 }}
+                        className="min-w-0 self-start rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl xl:sticky xl:top-6"
+                    >
+                        <h3 className="mb-4 text-lg font-semibold text-white">Selected PR</h3>
+
+                        <AnimatePresence mode="wait">
+                            {selectedPRData ? (
+                                <motion.div
+                                    key={selectedPRData.id}
+                                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                                    transition={{ duration: 0.22 }}
+                                    className="space-y-4 rounded-2xl border border-cyan-400/20 bg-slate-950/60 p-5"
+                                >
+                                    <div className="flex items-start justify-between gap-4">
+                                        <div className="min-w-0">
+                                            <p className="text-sm text-cyan-300">PR #{selectedPRData.id}</p>
+                                            <h4 className="text-xl font-semibold text-white">
+                                                {selectedPRData.subject}
+                                            </h4>
+
+                                                <div className="mt-1 text-sm text-slate-300">
+                                                    {expanded
+                                                        ? selectedPRData.description
+                                                        : truncateText(selectedPRData.description, 140)}
+
+                                                    {selectedPRData.description.length > 140 && (
+                                                        <button
+                                                            onClick={() => setExpanded(!expanded)}
+                                                            className="ml-2 text-cyan-400 hover:underline"
+                                                        >
+                                                            {expanded ? "moins" : "plus"}
+                                                        </button>
+                                                    )}
+                                                </div>
+
+                                        </div>
+                                        <span
+                                            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(selectedPRData.status)}`}
+                                        >
+                                            {selectedPRData.status}
+                                        </span>
+                                    </div>
+
+                                    <div className="grid gap-3 sm:grid-cols-2">
+                                        <InfoBlock label="Organisation" value={selectedPRData.organisation} />
+                                        <InfoBlock label="Repo" value={selectedPRData.repo} />
+                                        <InfoBlock
+                                            label="Auteur"
+                                            value={getAuthorBadge(selectedPRData.author, selectedPRData.isBot)}
+                                        />
+                                        <InfoBlock label="Date" value={selectedPRData.date} />
+                                        <InfoBlock label="Branche" value={selectedPRData.branch_name} />
+                                        <InfoBlock label="Hash" value={selectedPRData.hash} mono />
+                                        <InfoBlock label="Type" value={selectedPRData.type} />
+                                        <InfoBlock label="Activity" value={String(selectedPRData.activity)} />
+                                        <InfoBlock label="Comments" value={String(selectedPRData.commentsCount)} />
+                                        <InfoBlock label="Coverage" value={selectedPRData.coverageHint} />
+                                        <InfoBlock label="Complexity Δ" value={String(selectedPRData.complexityDelta)} />
+                                        <InfoBlock label="NCLOC Δ" value={String(selectedPRData.nclocDelta)} />
+                                    </div>
+                                </motion.div>
+                            ) : (
+                                <motion.div
+                                    key="empty-pr"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    className="rounded-2xl border border-dashed border-white/10 bg-slate-950/40 p-6 text-sm text-slate-400"
+                                >
+                                    Clique sur une PR dans la timeline Git pour afficher ses détails.
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </motion.aside>
+                </section>
+
+                <section className="grid gap-6 xl:grid-cols-2">
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.22, duration: 0.45 }}
+                        className="min-w-0 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
+                    >
+                        <div className="mb-5">
+                            <h2 className="text-xl font-semibold text-white">PR Activity Over Time</h2>
+                            <p className="text-sm text-slate-400">
+                                Clique sur un point pour isoler un moment clé du dataset.
+                            </p>
                         </div>
 
                         <AreaChart
@@ -677,8 +518,8 @@ export default function Home() {
                     <motion.div
                         initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.14, duration: 0.45 }}
-                        className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
+                        transition={{ delay: 0.28, duration: 0.45 }}
+                        className="min-w-0 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
                     >
                         <div className="mb-5">
                             <h2 className="text-xl font-semibold text-white">Status Progression</h2>
@@ -704,94 +545,12 @@ export default function Home() {
                     </motion.div>
                 </section>
 
-                <motion.section
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.18, duration: 0.45 }}
-                    className="mb-8"
-                >
-                    <div className="mb-4 flex items-center justify-between gap-4">
-                        <div>
-                            <h2 className="text-2xl font-semibold text-white">Git Timeline</h2>
-                            <p className="text-sm text-slate-400">
-                                Clique sur un commit pour afficher ses détails dans le panneau.
-                            </p>
-                        </div>
-                    </div>
-
-                    <GitGraphComp prs={filteredDataset} onSelectPR={setSelectedPR} />
-                </motion.section>
-
-                <section className="grid gap-6 xl:grid-cols-2">
+                <section className="mt-6">
                     <motion.div
                         initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.22, duration: 0.45 }}
-                        className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
-                    >
-                        <h3 className="mb-4 text-lg font-semibold text-white">Selected PR</h3>
-
-                        <AnimatePresence mode="wait">
-                            {selectedPRData ? (
-                                <motion.div
-                                    key={selectedPRData.id}
-                                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                                    transition={{ duration: 0.22 }}
-                                    className="space-y-4 rounded-2xl border border-cyan-400/20 bg-slate-950/60 p-5"
-                                >
-                                    <div className="flex items-start justify-between gap-4">
-                                        <div>
-                                            <p className="text-sm text-cyan-300">PR #{selectedPRData.id}</p>
-                                            <h4 className="text-xl font-semibold text-white">
-                                                {selectedPRData.subject}
-                                            </h4>
-                                            <p className="mt-1 text-sm text-slate-300">
-                                                {selectedPRData.description}
-                                            </p>
-                                        </div>
-                                        <span
-                                            className={`rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(selectedPRData.status)}`}
-                                        >
-                                            {selectedPRData.status}
-                                        </span>
-                                    </div>
-
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        <InfoBlock label="Organisation" value={selectedPRData.organisation} />
-                                        <InfoBlock label="Repo" value={selectedPRData.repo} />
-                                        <InfoBlock label="Auteur" value={selectedPRData.author} />
-                                        <InfoBlock label="Date" value={selectedPRData.date} />
-                                        <InfoBlock label="Branche" value={selectedPRData.branch_name} />
-                                        <InfoBlock label="Hash" value={selectedPRData.hash} mono />
-                                        <InfoBlock label="Type" value={selectedPRData.type} />
-                                        <InfoBlock label="Activity" value={String(selectedPRData.activity)} />
-                                        <InfoBlock label="Comments" value={String(selectedPRData.commentsCount)} />
-                                        <InfoBlock label="Coverage" value={selectedPRData.coverageHint} />
-                                        <InfoBlock label="Complexity Δ" value={String(selectedPRData.complexityDelta)} />
-                                        <InfoBlock label="NCLOC Δ" value={String(selectedPRData.nclocDelta)} />
-                                    </div>
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    key="empty-pr"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    className="rounded-2xl border border-dashed border-white/10 bg-slate-950/40 p-6 text-sm text-slate-400"
-                                >
-                                    Clique sur une PR dans la timeline Git pour afficher ses détails.
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.28, duration: 0.45 }}
-                        className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
+                        transition={{ delay: 0.34, duration: 0.45 }}
+                        className="min-w-0 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
                     >
                         <h3 className="mb-4 text-lg font-semibold text-white">Selected Data Point</h3>
 
@@ -843,13 +602,15 @@ function StatCard({
     label: string
     value: number
     helper: string
-    tone?: "slate" | "emerald" | "amber" | "lime"
+    tone?: "slate" | "emerald" | "amber" | "lime" | "cyan" | "violet"
 }) {
     const toneMap = {
         slate: "from-gray-500/10 to-gray-400/5 border-white/10",
         emerald: "from-emerald-500/15 to-emerald-400/5 border-emerald-500/20",
         amber: "from-amber-500/15 to-amber-400/5 border-amber-500/20",
         lime: "from-lime-500/15 to-lime-400/5 border-lime-500/20",
+        cyan: "from-cyan-500/15 to-cyan-400/5 border-cyan-500/20",
+        violet: "from-violet-500/15 to-violet-400/5 border-violet-500/20",
     }
 
     return (
@@ -869,7 +630,7 @@ function InfoMini({ label, value }: { label: string; value: string }) {
     return (
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
             <p className="text-xs uppercase tracking-[0.16em] text-slate-400">{label}</p>
-            <p className="mt-1 text-sm font-medium text-white">{value}</p>
+            <p className="mt-1 truncate text-sm font-medium text-white">{value}</p>
         </div>
     )
 }
@@ -886,7 +647,9 @@ function InfoBlock({
     return (
         <div className="rounded-xl border border-white/10 bg-white/5 p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-slate-400">{label}</p>
-            <p className={`mt-1 text-sm text-white ${mono ? "font-mono" : ""}`}>{value}</p>
+            <p className={`mt-1 wrap-break-word text-sm text-white ${mono ? "font-mono" : ""}`}>
+                {value}
+            </p>
         </div>
     )
 }
