@@ -1,16 +1,14 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import {useEffect, useMemo, useState} from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { AreaChart, AreaChartEventProps } from "@/components/AreaChart"
 import GitGraphComp from "@/components/GitGraphComp"
 import PRHeatmap from "@/components/PRHeatmap"
 import type { AvailableChartColorsKeys } from "@/lib/chartUtils"
-import dataset from "@/utils/dataset.json"
 import {PRItem, PRStatus, RawPullRequest} from "@/lib/infos-pr";
+import {getDataset} from "../../api/data";
 
-
-const rawDataset: RawPullRequest[] = dataset
 
 function inferAuthor(pr: RawPullRequest): string {
     if (
@@ -101,32 +99,6 @@ function getAuthorBadge(author: string, isBot: boolean) {
     return `${isBot ? "🤖" : "👦"} ${author}`
 }
 
-const prDataset: PRItem[] = rawDataset
-    .map((pr) => ({
-        id: pr.meta.number,
-        sourceId: pr.id,
-        organisation: pr.org,
-        repo: pr.repo,
-        branch: buildBranchName(pr),
-        branch_name: buildBranchName(pr),
-        hash: pr.meta.id,
-        subject: pr.meta.title,
-        title: pr.meta.title,
-        author: inferAuthor(pr),
-        isBot: pr.meta.author.isBot,
-        type: extractType(pr.meta.title),
-        status: inferStatus(pr),
-        date: toDisplayDate(pr),
-        activity: computeActivity(pr),
-        description: pr.meta.body || pr.meta.title,
-        createdAt: pr.meta.createdAt,
-        closedAt: pr.meta.closedAt,
-        commentsCount: pr.comments.length,
-        coverageHint: buildCoverageHint(pr),
-        complexityDelta: pr.head.complexity - pr.base.complexity,
-        nclocDelta: pr.head.ncloc - pr.base.ncloc,
-    }))
-    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
 
 function truncateText(text: string, maxLength = 120) {
     if (!text) return ""
@@ -161,19 +133,111 @@ export default function Home() {
     const [selectedPoint, setSelectedPoint] = useState<AreaChartEventProps>(null)
     const [activeFilter, setActiveFilter] = useState<"all" | PRStatus>("all")
     const [activeChunkIndex, setActiveChunkIndex] = useState(0)
+    const [expanded, setExpanded] = useState(false)
+
+    const [rawDataset, setRawDataset] = useState<RawPullRequest[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    useEffect(() => {
+        async function loadPRs() {
+            try {
+                setLoading(true)
+                setError(null)
+
+                const organisation = "pallets"
+                const repo = "flask"
+
+                const data: RawPullRequest[] = await getDataset(organisation, repo)
+
+                setRawDataset(data)
+
+            } catch (err) {
+                setError(err instanceof Error ? err.message : "Erreur inconnue")
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        loadPRs().catch(console.error)
+    }, [])
+
+    const prDataset: PRItem[] = useMemo(() => {
+        return rawDataset
+            .map((pr) => ({
+                id: pr.meta.number,
+                sourceId: pr.id,
+                organisation: pr.org,
+                repo: pr.repo,
+                branch: buildBranchName(pr),
+                branch_name: buildBranchName(pr),
+                hash: pr.meta.id,
+                subject: pr.meta.title,
+                title: pr.meta.title,
+                author: inferAuthor(pr),
+                isBot: pr.meta.author.isBot,
+                type: extractType(pr.meta.title),
+                status: inferStatus(pr),
+                date: toDisplayDate(pr),
+                activity: computeActivity(pr),
+                description: pr.meta.body || pr.meta.title,
+                createdAt: pr.meta.createdAt,
+                closedAt: pr.meta.closedAt,
+                commentsCount: pr.comments.length,
+                coverageHint: buildCoverageHint(pr),
+                complexityDelta: pr.head.complexity - pr.base.complexity,
+                nclocDelta: pr.head.ncloc - pr.base.ncloc,
+            }))
+            .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+    }, [rawDataset])
 
     const filteredDataset = useMemo(() => {
         if (activeFilter === "all") return prDataset
         return prDataset.filter((pr) => pr.status === activeFilter)
-    }, [activeFilter])
+    }, [activeFilter, prDataset])
 
     const selectedPRData = useMemo(
         () =>
             filteredDataset.find((pr) => pr.id === selectedPR) ??
             prDataset.find((pr) => pr.id === selectedPR) ??
             null,
-        [filteredDataset, selectedPR],
+        [filteredDataset, selectedPR, prDataset],
     )
+    const activityByDate = useMemo(() => {
+        const grouped = filteredDataset.reduce<
+            Record<
+                string,
+                {
+                    date: string
+                    totalActivity: number
+                    prs: PRItem[]
+                    topPR: PRItem | null
+                }
+            >
+        >((acc, pr) => {
+            if (!acc[pr.date]) {
+                acc[pr.date] = {
+                    date: pr.date,
+                    totalActivity: 0,
+                    prs: [],
+                    topPR: null,
+                }
+            }
+
+            acc[pr.date].totalActivity += pr.activity
+            acc[pr.date].prs.push(pr)
+
+            if (!acc[pr.date].topPR || pr.activity > acc[pr.date].topPR!.activity) {
+                acc[pr.date].topPR = pr
+            }
+
+            return acc
+        }, {})
+
+        return Object.values(grouped).sort(
+            (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+        )
+    }, [filteredDataset])
 
     const summary = useMemo(() => {
         const merged = filteredDataset.filter((pr) => pr.status === "merged").length
@@ -181,9 +245,14 @@ export default function Home() {
         const pending = filteredDataset.filter((pr) => pr.status === "pending").length
         const closed = filteredDataset.filter((pr) => pr.status === "closed").length
         const draft = filteredDataset.filter((pr) => pr.status === "draft").length
-        const totalActivity = filteredDataset.reduce((acc, pr) => acc + pr.activity, 0)
-        const peak =
-            [...filteredDataset].sort((a, b) => b.activity - a.activity)[0] ?? prDataset[0]
+
+        const totalActivity = activityByDate.reduce((acc, item) => acc + item.totalActivity, 0)
+
+        const peakDay =
+            [...activityByDate].sort((a, b) => b.totalActivity - a.totalActivity)[0] ?? null
+
+        const peakPR =
+            [...filteredDataset].sort((a, b) => b.activity - a.activity)[0] ?? null
 
         return {
             total: filteredDataset.length,
@@ -193,9 +262,10 @@ export default function Home() {
             closed,
             draft,
             totalActivity,
-            peak,
+            peakDay,
+            peakPR,
         }
-    }, [filteredDataset])
+    }, [filteredDataset, activityByDate])
 
     const statusChartData = useMemo(() => {
         const sorted = [...filteredDataset].sort(
@@ -237,7 +307,7 @@ export default function Home() {
             }>,
         )
     }, [filteredDataset])
-    const [expanded, setExpanded] = useState(false)
+
     const prChunks = useMemo(() => {
         const chunks: PRItem[][] = []
         for (let i = 0; i < filteredDataset.length; i += 10) {
@@ -247,6 +317,18 @@ export default function Home() {
     }, [filteredDataset])
 
     const activeChunk = prChunks[activeChunkIndex] ?? prChunks[0] ?? []
+
+    if (loading) {
+        return <div className="p-8 text-taupe-800">Chargement...</div>
+    }
+
+    if (error) {
+        return <div className="p-8 text-red-400">Erreur : {error}</div>
+    }
+
+    if (!summary.peakDay && !summary.peakPR) {
+        return <div className="p-8 text-white">Aucune pull request trouvée.</div>
+    }
 
     return (
         <main className="relative min-h-screen overflow-x-hidden bg-[#06111f] text-white">
@@ -319,32 +401,69 @@ export default function Home() {
                             <p className="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">
                                 Peak Activity
                             </p>
-                            <div className="space-y-3">
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="min-w-0">
-                                        <h3 className="truncate text-lg font-semibold text-white">
-                                            #{summary.peak.id} · {summary.peak.subject}
-                                        </h3>
-                                        <p className="mt-1 line-clamp-3 text-sm text-slate-300">
-                                            {summary.peak.description}
-                                        </p>
-                                    </div>
-                                    <span
-                                        className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(summary.peak.status)}`}
-                                    >
-                                        {summary.peak.status}
-                                    </span>
-                                </div>
 
-                                <div className="grid grid-cols-2 gap-3 text-sm">
-                                    <InfoMini
-                                        label="Auteur"
-                                        value={getAuthorBadge(summary.peak.author, summary.peak.isBot)}
-                                    />
-                                    <InfoMini label="Date" value={summary.peak.date} />
-                                    <InfoMini label="Branche" value={summary.peak.branch_name} />
-                                    <InfoMini label="Activity" value={String(summary.peak.activity)} />
-                                </div>
+                            <div className="space-y-4">
+                                {summary.peakDay && (
+                                    <div className="rounded-xl border border-lime-500/20 bg-lime-500/5 p-4">
+                                        <div className="flex items-start justify-between gap-4">
+                                            <div className="min-w-0">
+                                                <h3 className="truncate text-lg font-semibold text-white">
+                                                    {summary.peakDay.date}
+                                                </h3>
+                                                <p className="mt-1 text-sm text-slate-300">
+                                                    Journée la plus active du dataset filtré.
+                                                </p>
+                                            </div>
+                                            <span className="shrink-0 rounded-full border px-3 py-1 text-xs font-medium text-lime-300 bg-lime-500/15 border-lime-500/30">
+                        {summary.peakDay.totalActivity}
+                    </span>
+                                        </div>
+
+                                        <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                                            <InfoMini label="Date" value={summary.peakDay.date} />
+                                            <InfoMini label="Total activity" value={String(summary.peakDay.totalActivity)} />
+                                            <InfoMini label="PR count" value={String(summary.peakDay.prs.length)} />
+                                            <InfoMini
+                                                label="Top PR of day"
+                                                value={
+                                                    summary.peakDay.topPR
+                                                        ? `#${summary.peakDay.topPR.id}`
+                                                        : "N/A"
+                                                }
+                                            />
+                                        </div>
+                                    </div>
+                                )}
+
+                                {summary.peakPR && (
+                                    <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                                        <div className="flex items-start justify-between gap-4">
+                                            <div className="min-w-0">
+                                                <h4 className="truncate text-base font-semibold text-white">
+                                                    #{summary.peakPR.id} · {summary.peakPR.subject}
+                                                </h4>
+                                                <p className="mt-1 line-clamp-2 text-sm text-slate-300">
+                                                    {summary.peakPR.description}
+                                                </p>
+                                            </div>
+                                            <span
+                                                className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${getStatusTone(summary.peakPR.status)}`}
+                                            >
+                                                {summary.peakPR.status}
+                                            </span>
+                                        </div>
+
+                                        <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                                            <InfoMini
+                                                label="Auteur"
+                                                value={getAuthorBadge(summary.peakPR.author, summary.peakPR.isBot)}
+                                            />
+                                            <InfoMini label="Date" value={summary.peakPR.date} />
+                                            <InfoMini label="Branche" value={summary.peakPR.branch_name} />
+                                            <InfoMini label="PR activity" value={String(summary.peakPR.activity)} />
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

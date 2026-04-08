@@ -1,6 +1,9 @@
-export const THEME_COLORS = {
-    main: { name: "blue", hex: "#3b82f6" },     // Blue 500
-    merged: { name: "emerald", hex: "#10b981" }, // Emerald 500
-    open: { name: "amber", hex: "#f59e0b" },     // Amber 500
-    closed: { name: "rose", hex: "#f43f5e" },    // Rose 500
-};
+export const THEME = {
+    main: "#3b82f6",
+    merged: "#10b981",
+    open: "#f59e0b",
+    pending: "#a855f7",
+    closed: "#ef4444",
+    draft: "#64748b",
+    text: "#9ca3af",
+}

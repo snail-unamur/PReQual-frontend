@@ -1,4 +1,4 @@
-import dataset from "@/utils/dataset.json";
+import {THEME} from "@/lib/theme";
 
 export type PRStatus = "merged" | "open" | "pending" | "closed" | "draft"
 
@@ -89,3 +89,114 @@ export type PRItem = {
     nclocDelta: number
 }
 
+export type PullRequestItem = {
+    id: number
+    branch_name: string
+    description: string
+    status: "merged" | "open" | "pending" | "closed" | "draft" | string
+    date: string
+    activity?: number
+    author?: string
+    title?: string
+    hash?: string
+    type?: string
+}
+
+export type StatusKey = "merged" | "open" | "pending" | "closed" | "draft" | "unknown"
+
+export function getStatusKey(status: string): StatusKey {
+    switch (status) {
+        case "merged":
+        case "open":
+        case "pending":
+        case "closed":
+        case "draft":
+            return status
+        default:
+            return "unknown"
+    }
+}
+
+export function getStatusConfig(status: string) {
+    switch (getStatusKey(status)) {
+        case "merged":
+            return {
+                color: THEME.merged,
+                label: "Merged",
+            }
+        case "open":
+            return {
+                color: THEME.open,
+                label: "Open",
+            }
+        case "pending":
+            return {
+                color: THEME.pending,
+                label: "Pending",
+            }
+        case "closed":
+            return {
+                color: THEME.closed,
+                label: "Closed",
+            }
+        case "draft":
+            return {
+                color: THEME.draft,
+                label: "Draft",
+            }
+        default:
+            return {
+                color: THEME.draft,
+                label: "Unknown",
+            }
+    }
+}
+
+export function getShortBranch(branchName: string) {
+    const max = 10
+    return branchName.length > max ? `${branchName.slice(0, max)}…` : branchName
+}
+
+export function getShortTitle(title?: string, description?: string) {
+    const value = title ?? description ?? "Untitled PR"
+    const max = 14
+    return value.length > max ? `${value.slice(0, max)}…` : value
+}
+
+export function getPrLabel(pr: PullRequestItem) {
+    return `#${pr.id}`
+}
+
+export function getLifecycleSteps(status: string) {
+    switch (getStatusKey(status)) {
+        case "draft":
+            return ["Draft"]
+        case "pending":
+            return ["Review"]
+        case "open":
+            return ["Open"]
+        case "closed":
+            return ["Closed"]
+        case "merged":
+            return ["Approved"]
+        default:
+            return []
+    }
+}
+
+export function getStepColor(step: string) {
+    switch (step) {
+        case "Draft":
+            return THEME.draft
+        case "Review":
+            return THEME.pending
+        case "Open":
+            return THEME.open
+        case "Closed":
+            return THEME.closed
+        case "Approved":
+            return THEME.merged
+        default:
+            return THEME.text
+    }
+}
