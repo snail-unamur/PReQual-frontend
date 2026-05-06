@@ -53,15 +53,17 @@ export type RawPullRequest = {
             | string
         createdAt: string
         closedAt: string | null
+        mergedAt: string | null
     }
     stats: {
-        baseSize: string
+        baseSize: string | null
         headSize: string
         totalTime: string
     }
     reviews: Rawreview[]
     org: string
     repo: string
+    merged_in_default_branch: boolean
 }
 
 export type PRItem = {

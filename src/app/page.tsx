@@ -7,8 +7,7 @@ import GitGraphComp from "@/components/GitGraphComp"
 import PRHeatmap from "@/components/PRHeatmap"
 import type { AvailableChartColorsKeys } from "@/lib/chartUtils"
 import {PRItem, PRStatus, RawPullRequest} from "@/lib/infos-pr";
-import {getDataset} from "../../api/data";
-
+import dataset from "@/utils/dataset.json"
 
 function inferAuthor(pr: RawPullRequest): string {
     if (
@@ -135,32 +134,8 @@ export default function Home() {
     const [activeChunkIndex, setActiveChunkIndex] = useState(0)
     const [expanded, setExpanded] = useState(false)
 
-    const [rawDataset, setRawDataset] = useState<RawPullRequest[]>([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState<string | null>(null)
 
-    useEffect(() => {
-        async function loadPRs() {
-            try {
-                setLoading(true)
-                setError(null)
-
-                const organisation = "pallets"
-                const repo = "flask"
-
-                const data: RawPullRequest[] = await getDataset(organisation, repo)
-
-                setRawDataset(data)
-
-            } catch (err) {
-                setError(err instanceof Error ? err.message : "Erreur inconnue")
-            } finally {
-                setLoading(false)
-            }
-        }
-
-        loadPRs().catch(console.error)
-    }, [])
+    const [rawDataset] = useState<RawPullRequest[]>(dataset as RawPullRequest[])
 
     const prDataset: PRItem[] = useMemo(() => {
         return rawDataset
@@ -317,14 +292,6 @@ export default function Home() {
     }, [filteredDataset])
 
     const activeChunk = prChunks[activeChunkIndex] ?? prChunks[0] ?? []
-
-    if (loading) {
-        return <div className="p-8 text-taupe-800">Chargement...</div>
-    }
-
-    if (error) {
-        return <div className="p-8 text-red-400">Erreur : {error}</div>
-    }
 
     if (!summary.peakDay && !summary.peakPR) {
         return <div className="p-8 text-white">Aucune pull request trouvée.</div>
